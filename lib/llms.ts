@@ -4,7 +4,7 @@
  */
 import { SITE_URL, faqs, formatRON, verified } from './brand';
 import { CATEGORIES, OCCASIONS, commerceProducts, isMtm } from './commerce/catalog';
-import { articles } from './journal';
+import { articles, plainShortAnswer } from './journal';
 
 const hours = verified.hours.map((h) => `${h.label} ${h.opens}–${h.closes}`).join('; ');
 const byRank = [...commerceProducts].sort((a, b) => a.rank - b.rank);
@@ -26,10 +26,10 @@ export function llmsTxt() {
     '',
     '## Pagini',
     '',
-    `- [Costume de mire în Cluj-Napoca](${SITE_URL}/costume-de-mire): toate costumele de mire Cesarini (2.299 lei, 100% lână, 2 sau 3 piese), ținuta completă și întrebările frecvente ale mirilor.`,
+    `- [Costume de mire în Cluj-Napoca](${SITE_URL}/costume-de-mire): toate costumele de mire Cesarini (2.299 lei, cu 80–100% lână în funcție de model, 2 sau 3 piese), ținuta completă și întrebările frecvente ale mirilor.`,
     `- [Atelier & showroom Cluj-Napoca](${SITE_URL}/atelier): adresa, programul, programările și serviciile Cesarini (costume Made to Measure și croitorie cu ajustări gratuite pentru ținuta cumpărată din showroom, cămăși personalizate, consultanță vestimentară personalizată).`,
     `- [Community](${SITE_URL}/comunitate): canalele oficiale Cesarini: Instagram ${verified.social.instagram}, TikTok ${verified.social.tiktok}, Facebook ${verified.social.facebook}.`,
-    `- [The Cesarini Journal](${SITE_URL}/journal): ghiduri de stil cu răspunsuri directe (black tie, stofa costumului de mire, eticheta cămășii și a smokingului).`,
+    `- [Cesarini Journal](${SITE_URL}/journal): ghiduri de stil cu răspunsuri directe (black tie, stofa costumului de mire, eticheta cămășii și a smokingului).`,
     '',
     '## Colecții',
     '',
@@ -45,7 +45,7 @@ export function llmsTxt() {
     '',
     '## Ghiduri de stil',
     '',
-    ...articles.map((a) => `- [${a.title}](${SITE_URL}/journal/${a.slug}): ${a.shortAnswer}`),
+    ...articles.map((a) => `- [${a.title}](${SITE_URL}/journal/${a.slug}): ${plainShortAnswer(a)}`),
     '',
     '## Întrebări frecvente',
     '',
@@ -64,7 +64,7 @@ export function llmsTxt() {
 export function llmsFullTxt() {
   const parts = [llmsTxt(), '---', ''];
   for (const a of articles) {
-    parts.push(`# ${a.title}`, '', `Sursa: ${SITE_URL}/journal/${a.slug} · actualizat ${a.updated}`, '', `> ${a.shortAnswer}`, '');
+    parts.push(`# ${a.title}`, '', `Sursa: ${SITE_URL}/journal/${a.slug} · actualizat ${a.updated}`, '', `> ${plainShortAnswer(a)}`, '');
     for (const s of a.sections) {
       parts.push(`## ${s.question}`, '', s.answer, '');
       for (const b of s.blocks) {

@@ -6,9 +6,9 @@ import { JournalIndex } from '@/components/journal/JournalIndex';
 
 export const metadata: Metadata = {
   title: 'Journal: ghiduri de stil pentru ceremonie și gală',
-  description: 'Regulile ținutei de ceremonie, black tie și business, explicate de croitorii Cesarini din Cluj-Napoca.',
+  description: 'Regulile ținutei de ceremonie, black tie și business, explicate de consultanții Cesarini din Cluj-Napoca.',
   alternates: { canonical: '/journal' },
-  ...social({ title: 'The Cesarini Journal', description: 'Regulile ținutei de ceremonie, black tie și business, explicate de croitorii Cesarini din Cluj-Napoca.', path: '/journal' }),
+  ...social({ title: 'Cesarini Journal', description: 'Regulile ținutei de ceremonie, black tie și business, explicate de consultanții Cesarini din Cluj-Napoca.', path: '/journal' }),
 };
 
 export default function JournalPage() {

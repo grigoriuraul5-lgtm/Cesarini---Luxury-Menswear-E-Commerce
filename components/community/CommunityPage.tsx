@@ -83,8 +83,8 @@ export function CommunityPage() {
               Ce găsești pe <span className="text-gold-400">{editorial.instagramHandle}</span>
             </h2>
           </div>
-          <p className="max-w-[26rem] text-[0.95rem] leading-relaxed text-stone-400">
-            Temele contului, de la costumul de mire la ultima cusătură. Fiecare cadru te duce pe Instagram.
+          <p className="max-w-[30rem] text-[0.95rem] leading-relaxed text-stone-400">
+            Inspirație pentru bărbatul elegant. Descoperă costumele noastre, ținutele de ceremonie, colecțiile business și casual, precum și detaliile care dau personalitate fiecărei apariții.
           </p>
         </Reveal>
 
@@ -132,7 +132,7 @@ export function CommunityPage() {
                 Porți Cesarini la eveniment? <span className="text-gold-400">Arată-ne.</span>
               </h2>
               <p className="lead mt-6 max-w-[34rem]">
-                Etichetează {editorial.instagramHandle} în fotografia de la nuntă, gală sau interviu. Ne bucurăm să vedem fiecare ținută acolo unde contează: în seara ta.
+                Etichetează {editorial.instagramHandle} în fotografia de la nuntă, gală sau interviu. Ne bucurăm să vedem fiecare ținută acolo unde contează.
               </p>
             </div>
             <div className="flex flex-col gap-4 lg:col-span-5 lg:items-end">

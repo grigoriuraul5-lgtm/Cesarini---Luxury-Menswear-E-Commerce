@@ -112,12 +112,7 @@ export function Hero() {
 
         <div className="min-w-0 max-lg:order-3 lg:col-span-5 lg:row-start-3 lg:self-start">
           <motion.div {...fadeUp(0.6)}>
-            <p className="lead max-w-[30rem] lg:mt-[clamp(0.9rem,2.5svh,1.5rem)] max-lg:text-[1rem] max-lg:leading-[1.6]">
-              Costume de ceremonie din lână, cămăși pe măsură și accesorii,{' '}
-              <strong className="font-medium text-ivory">ajustate gratuit</strong> de croitorii noștri în showroom-ul din centrul Clujului.
-            </p>
-
-            <div className="mt-[clamp(1rem,3svh,2rem)] flex flex-wrap items-center gap-x-8 gap-y-2">
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-2 lg:mt-[clamp(1.4rem,4svh,2.5rem)]">
               <GoldButton href="#magazin">{t.explore}</GoldButton>
               <button
                 type="button"

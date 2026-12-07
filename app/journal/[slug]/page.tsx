@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { fitDescription, social } from '@/lib/seo';
 import { notFound } from 'next/navigation';
-import { articles, getArticle } from '@/lib/journal';
+import { articles, getArticle, plainShortAnswer } from '@/lib/journal';
 import { articleGraph } from '@/lib/schema';
 import { SiteNav } from '@/components/SiteNav';
 import { SiteFooter } from '@/components/SiteFooter';
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!a) return {};
   return {
     title: a.seoTitle ?? a.title,
-    description: fitDescription(a.shortAnswer),
+    description: fitDescription(plainShortAnswer(a)),
     alternates: { canonical: `/journal/${a.slug}` },
     ...social({ title: a.title, description: a.dek, path: `/journal/${a.slug}`, type: 'article', published: a.published, modified: a.updated }),
   };

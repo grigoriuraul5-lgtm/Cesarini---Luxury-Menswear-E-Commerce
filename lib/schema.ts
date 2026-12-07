@@ -199,7 +199,7 @@ export function productPageGraph(p: {
         audience: { '@type': 'PeopleAudience', suggestedGender: 'male' },
         ...(p.color && { color: p.color }),
         ...(p.composition && { material: p.composition }),
-        ...(p.sizes?.length && { size: `${p.sizes[0]} – ${p.sizes[p.sizes.length - 1]}` }),
+        ...(p.sizes?.length && { size: p.sizes.length === 1 ? p.sizes[0] : `${p.sizes[0].split('–')[0]} – ${p.sizes[p.sizes.length - 1].split('–').pop()}` }),
         ...(images.length && { image: images }),
         offers: {
           '@type': 'Offer',
@@ -303,7 +303,7 @@ export function articleGraph(a: {
         '@id': `${url}#article`,
         headline: a.title,
         description: a.dek,
-        abstract: a.shortAnswer,
+        abstract: a.shortAnswer.replace(/\s*\n+\s*/g, ' '),
         url,
         mainEntityOfPage: url,
         inLanguage: 'ro-RO',

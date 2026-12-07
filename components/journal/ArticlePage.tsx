@@ -25,7 +25,7 @@ export function ArticlePage({ a }: { a: Article }) {
         </nav>
         <p className="eyebrow mt-10 flex items-center gap-4">
           <span aria-hidden className="h-px w-10 bg-gold-400" />
-          <span><span className="hidden sm:inline">The Cesarini Journal · </span>{a.kicker}</span>
+          <span><span className="hidden sm:inline">Cesarini Journal · </span>{a.kicker}</span>
         </p>
         <h1 className="mt-8 max-w-[20ch] text-balance font-display text-display-md font-normal text-ivory">{a.title}</h1>
         <p className="lead mt-8 max-w-[40rem]">{a.dek}</p>
@@ -64,7 +64,9 @@ export function ArticlePage({ a }: { a: Article }) {
             <span aria-hidden className="absolute left-3 top-3 h-4 w-4 border-l border-t border-gold-400/70" />
             <span aria-hidden className="absolute bottom-3 right-3 h-4 w-4 border-b border-r border-gold-400/70" />
             <h2 id="raspuns" className="eyebrow">Răspunsul scurt</h2>
-            <p className="mt-5 font-display text-[clamp(1.25rem,1.1rem+0.5vw,1.5rem)] leading-[1.55] text-ivory">{a.shortAnswer}</p>
+            <div className="mt-5 space-y-4 font-display text-[clamp(1.25rem,1.1rem+0.5vw,1.5rem)] leading-[1.55] text-ivory">
+              {a.shortAnswer.split('\n\n').map((para) => <p key={para}>{para}</p>)}
+            </div>
           </section>
 
           {a.sections.map((s) => (
@@ -109,7 +111,7 @@ export function ArticlePage({ a }: { a: Article }) {
                       <path d="M5 0v10M0 5h10" stroke="currentColor" strokeWidth="1.2" />
                     </svg>
                   </summary>
-                  <p className="max-w-prose pb-6 leading-relaxed text-silk/85">{f.a}</p>
+                  <p className="max-w-prose whitespace-pre-line pb-6 leading-relaxed text-silk/85">{f.a}</p>
                 </details>
               ))}
             </div>
@@ -148,12 +150,16 @@ function BlockView({ b }: { b: Block }) {
     case 'list':
       return (
         <ul className="max-w-prose space-y-3">
-          {b.items.map((t) => (
-            <li key={t} className="flex gap-4 leading-relaxed text-silk/85">
-              <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-gold-400" />
-              {t}
-            </li>
-          ))}
+          {b.items.map((t) => {
+            // „Cravata în locul papionului – explicația”: titlul din față se evidențiază, textul rămâne neschimbat
+            const m = t.match(/^([^.:–\d]{3,60}) – ([\s\S]+)$/);
+            return (
+              <li key={t} className="flex gap-4 leading-relaxed text-silk/85">
+                <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-gold-400" />
+                {m ? <span><strong className="font-medium text-ivory">{m[1]}</strong> – {m[2]}</span> : t}
+              </li>
+            );
+          })}
         </ul>
       );
     case 'table':

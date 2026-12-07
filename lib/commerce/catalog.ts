@@ -96,7 +96,17 @@ export const OCCASIONS: { key: OccasionKey; label: string; short: string; note: 
   { key: 'business', label: 'Business / Casual', short: 'Business și casual', note: 'Costume pentru birou, întâlniri de afaceri și ținute elegante pentru fiecare zi.' },
 ];
 
-const SHIRT_COLLARS = ['38', '39', '40', '41', '42', '43', '44', '45'];
+/** Mărimile cămășilor (Marimi_camasi.DOC, 07.12.2026): guler pe perechi, cu litera lor; ultimele două doar pe comandă */
+export const SHIRT_SIZE_MAP: Record<string, { letter: string; onOrder?: boolean }> = {
+  '37–38': { letter: 'S' },
+  '39–40': { letter: 'M' },
+  '41–42': { letter: 'L' },
+  '43–44': { letter: 'XL' },
+  '45–46': { letter: 'XXL' },
+  '47–48': { letter: 'XXL', onOrder: true },
+  '49–50': { letter: 'XXXL', onOrder: true },
+};
+const SHIRT_COLLARS = Object.keys(SHIRT_SIZE_MAP);
 
 
 /* ——— Produsele reale (fișele și pozele primite de la client, 18.10.2026) ——— */
@@ -243,8 +253,6 @@ function shoe(r: ShoeRow, rank: number): CommerceProduct {
 /* ——— Cămăși, curele și șosete: fișele și pozele clientului (19.11.2026) ——— */
 
 const ADDED_NOV = '2026-11-19';
-/** Mărimile cămășilor lipsesc din fișe: păstrăm gulerul 38–45 (de confirmat). */
-const SHIRT_SIZES_PENDING = 'mărimile lipsesc din fișă (am păstrat gulerul 38–45)';
 
 
 type AccessoryRow = {
@@ -283,7 +291,7 @@ const SHIRTS: AccessoryRow[] = [
     details: ['Brand: Cesarini', 'Culoare: alb', 'Material: 100% bumbac', 'Croială: Slim Fit', 'Guler: clasic', 'Închidere: nasturi ascunși', 'Manșete: pentru butoni', 'Întreținere: spălare la 30°C'],
     occasions: ['mire', 'ceremonii'], sizes: SHIRT_COLLARS, sizeSystem: 'guler', legacyUrl: SHIRT_URL,
     alt: 'Cămașă albă Cesarini Slim Fit cu nasturi ascunși și manșete pentru butoni',
-    pending: [SHIRT_SIZES_PENDING, 'poza cu modelul (modificată cu AI) e pusă deoparte până confirmă Mihai'],
+    pending: ['poza cu modelul (modificată cu AI) e pusă deoparte până confirmă Mihai'],
   },
   {
     slug: 'camasa-alba-papion',
@@ -300,7 +308,6 @@ const SHIRTS: AccessoryRow[] = [
     details: ['Brand: Cesarini', 'Culoare: alb', 'Material: 100% bumbac', 'Croială: Slim Fit', 'Guler: pentru papion', 'Închidere: nasturi ascunși', 'Manșete: pentru butoni', 'Întreținere: spălare la 30°C'],
     occasions: ['mire', 'ceremonii'], sizes: SHIRT_COLLARS, sizeSystem: 'guler', legacyUrl: SHIRT_URL,
     alt: 'Cămașă albă Cesarini pentru papion, Slim Fit, cu manșete pentru butoni',
-    pending: [SHIRT_SIZES_PENDING],
   },
   {
     slug: 'camasa-neagra-butoni',
@@ -316,7 +323,7 @@ const SHIRTS: AccessoryRow[] = [
     details: ['Brand: Cesarini', 'Culoare: negru', 'Material: 100% bumbac', 'Croială: Slim Fit', 'Guler: clasic', 'Închidere: nasturi ascunși', 'Manșete: pentru butoni', 'Întreținere: spălare la 30°C'],
     occasions: ['ceremonii', 'business'], sizes: SHIRT_COLLARS, sizeSystem: 'guler', legacyUrl: SHIRT_URL,
     alt: 'Cămașă neagră Cesarini Slim Fit cu nasturi ascunși și manșete pentru butoni',
-    pending: [SHIRT_SIZES_PENDING, 'folderele „Camsa neagra” și „Cămașă Neagră Elegantă” aveau același titlu, preț și descriere: le-am unit într-un singur produs', 'poza cu modelul (modificată cu AI) e pusă deoparte până confirmă Mihai'],
+    pending: ['folderele „Camsa neagra” și „Cămașă Neagră Elegantă” aveau același titlu, preț și descriere: le-am unit într-un singur produs', 'poza cu modelul (modificată cu AI) e pusă deoparte până confirmă Mihai'],
   },
   {
     slug: 'camasa-neagra-cravata',
@@ -332,7 +339,6 @@ const SHIRTS: AccessoryRow[] = [
     details: ['Brand: Cesarini', 'Culoare: negru', 'Material: 100% bumbac', 'Croială: Slim Fit', 'Guler: pentru cravată', 'Închidere: nasturi ascunși', 'Manșete: cu nasturi', 'Întreținere: spălare la 30°C'],
     occasions: ['ceremonii', 'business'], sizes: SHIRT_COLLARS, sizeSystem: 'guler', legacyUrl: SHIRT_URL,
     alt: 'Cămașă neagră Cesarini Slim Fit cu guler pentru cravată și manșete cu nasturi',
-    pending: [SHIRT_SIZES_PENDING],
   },
 ];
 
@@ -437,7 +443,18 @@ export const getProduct = (slug: string) => commerceProducts.find((p) => p.slug 
 export const getCategory = (key: string) => CATEGORIES.find((c) => c.key === key);
 export const productHref = (slug: string) => `/produs/${slug}`;
 export const categoryHref = (key: CategoryKey) => `/colectii/${key}`;
-export const sizeLabel = (p: Pick<CommerceProduct, 'sizeSystem'>, size: string) =>
-  p.sizeSystem === 'guler' ? `Guler ${size}` : p.sizeSystem === 'lungime' ? `Lungime ${size} cm` : `Mărime ${size}`;
+/** litera mărimii (S–XXXL) și dacă se face doar pe comandă; doar la cămăși */
+export const sizeNote = (p: Pick<CommerceProduct, 'sizeSystem'>, size: string) => (p.sizeSystem === 'guler' ? SHIRT_SIZE_MAP[size] : undefined);
+export const sizeLabel = (p: Pick<CommerceProduct, 'sizeSystem'>, size: string) => {
+  if (p.sizeSystem === 'lungime') return `Lungime ${size} cm`;
+  if (p.sizeSystem !== 'guler') return `Mărime ${size}`;
+  const n = SHIRT_SIZE_MAP[size];
+  return n ? `Guler ${size} (${n.letter}${n.onOrder ? ', pe comandă' : ''})` : `Guler ${size}`;
+};
+/** text scurt pentru listele de alegere (ex. „47–48 · XXL · pe comandă”) */
+export const sizeOptionText = (p: Pick<CommerceProduct, 'sizeSystem'>, size: string) => {
+  const n = sizeNote(p, size);
+  return n ? `${size} · ${n.letter}${n.onOrder ? ' · pe comandă' : ''}` : size;
+};
 export const sizeHeading = (p: Pick<CommerceProduct, 'sizeSystem'>) =>
   p.sizeSystem === 'guler' ? 'Mărimea gulerului (cm)' : p.sizeSystem === 'lungime' ? 'Lungime (cm)' : 'Mărime (EU)';

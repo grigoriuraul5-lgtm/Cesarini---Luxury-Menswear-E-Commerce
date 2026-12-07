@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useId, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { formatRON, verified } from '@/lib/brand';
-import { categoryHref, commerceConfig, getCategory, getProduct, isMtm, sizeHeading, sizeLabel } from '@/lib/commerce/catalog';
+import { categoryHref, commerceConfig, getCategory, getProduct, isMtm, sizeHeading, sizeLabel, sizeNote } from '@/lib/commerce/catalog';
 import { bodySummary, calibrationSummary, isComplete, type Measurements } from '@/lib/commerce/measurements';
 import { LuxImage } from '../ui/LuxImage';
 import { EXPO } from '../ui/Reveal';
@@ -177,22 +177,36 @@ export function ProductPage({ slug }: { slug: string }) {
                       </p>
                       {size && <p className="text-sm text-gold-300">{sizeLabel(p, size)}</p>}
                     </div>
-                    <div id={`${uid}-sizes`} tabIndex={-1} role="radiogroup" aria-labelledby={`${uid}-size-label`} className="mt-4 grid grid-cols-4 gap-2 focus:outline-none sm:grid-cols-7 lg:grid-cols-4 xl:grid-cols-7">
-                      {p.sizes.map((s) => (
-                        <button
-                          key={s}
-                          type="button"
-                          role="radio"
-                          aria-checked={size === s}
-                          onClick={() => { setSize(s); setError(null); }}
-                          className={`min-h-12 cursor-pointer border font-display text-lg tabular-nums transition-all duration-300 ease-expo ${s.length > 3 ? 'col-span-2 px-3' : ''} ${
-                            size === s ? 'border-gold-400 bg-gold-400 text-obsidian' : 'border-gold-400/20 text-silk hover:border-gold-400/60 hover:text-ivory'
-                          }`}
-                        >
-                          {s}
-                        </button>
-                      ))}
+                    <div id={`${uid}-sizes`} tabIndex={-1} role="radiogroup" aria-labelledby={`${uid}-size-label`} className={`mt-4 grid gap-2 focus:outline-none ${p.sizeSystem === 'guler' ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-4 sm:grid-cols-7 lg:grid-cols-4 xl:grid-cols-7'}`}>
+                      {p.sizes.map((s) => {
+                        const note = sizeNote(p, s);
+                        return (
+                          <button
+                            key={s}
+                            type="button"
+                            role="radio"
+                            aria-checked={size === s}
+                            onClick={() => { setSize(s); setError(null); }}
+                            className={`min-h-12 cursor-pointer border font-display text-lg tabular-nums transition-all duration-300 ease-expo ${note ? 'px-2 py-2 leading-tight' : s.length > 3 ? 'col-span-2 px-3' : ''} ${
+                              size === s ? 'border-gold-400 bg-gold-400 text-obsidian' : 'border-gold-400/20 text-silk hover:border-gold-400/60 hover:text-ivory'
+                            }`}
+                          >
+                            {s}
+                            {note && (
+                              <span className={`mt-0.5 block font-sans text-[0.6rem] font-semibold uppercase tracking-wide2 ${size === s ? 'text-obsidian/75' : 'text-stone-400'}`}>
+                                {note.letter}
+                                {note.onOrder && <span className="normal-case tracking-normal"> · pe comandă</span>}
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
                     </div>
+                    {size && sizeNote(p, size)?.onOrder && (
+                      <p className="mt-3 text-sm leading-relaxed text-gold-200">
+                        Mărimea {size} se face pe comandă. Un consultant te sună să îți confirme termenul de livrare.
+                      </p>
+                    )}
                     <p className="mt-4 text-sm leading-relaxed text-stone-400">
                       Nu ești sigur de mărime? După comandă, un consultant te sună să o confirmăm împreună.
                     </p>

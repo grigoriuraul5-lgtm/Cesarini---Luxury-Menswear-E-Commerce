@@ -47,15 +47,19 @@ const p = verified.prices;
 export const articles: Article[] = [
   {
     slug: 'ghid-black-tie',
-    title: 'Ghidul Definitiv Black Tie & Made-to-Measure în Cluj-Napoca',
+    title: 'Black Tie & Made to Measure – Ghidul Eleganței Masculine în Cluj-Napoca',
     seoTitle: 'Ghid black tie: ce porți la o gală',
     kicker: 'Ghid de stil',
     about: 'Black tie (cod vestimentar)',
     occasion: 'Altă ocazie',
-    dek: 'Ce înseamnă „black tie” pe o invitație, din ce piese se compune ținuta și cum o croiești pe măsurile tale, fără grabă.',
-    shortAnswer: `Black tie înseamnă smoking: sacou negru sau bleumarin foarte închis, cu reverele îmbrăcate în satin, pantaloni asortați cu o dungă de satin pe lateral, cămașă albă de ceremonie, papion negru, brâu sau vestă joasă și pantofi negri lucioși. În Cluj-Napoca, la Cesarini (${addr}), găsești cămăși de ceremonie de la ${formatRON(p.ceremonyShirt)}, pantofi Oxford negri lucioși la ${formatRON(p.oxfordShoes)}, papioane și butoni.`,
+    dek: 'Ce presupune dress code-ul Black Tie, care sunt piesele esențiale ale ținutei și cum obții un smoking Made to Measure, realizat după măsurile și stilul tău.',
+    shortAnswer: [
+      'Black Tie reprezintă unul dintre cele mai elegante coduri vestimentare pentru evenimentele de seară și presupune purtarea unui smoking, piesa emblematică a vestimentației masculine de ceremonie. În varianta clasică, acesta este alcătuit dintr-un sacou negru sau bleumarin foarte închis (Midnight Blue), cu revere tip șal sau șpiț (Peak Lapel), îmbrăcate în satin. Nasturii și paspoalul buzunarelor sunt îmbrăcate în același material satinat, contribuind la aspectul elegant și rafinat al sacoului.',
+      'Pantalonii sunt realizați din același material ca sacoul, pentru un aspect unitar și elegant. Ținuta este completată de o cămașă albă de ceremonie, cu manșete pentru butoni, un papion negru și, opțional, o vestă decoltată sau un brâu de ceremonie. Pantofii negri, cu finisaj lucios, completează armonios întregul ansamblu.',
+      'La CESARINI, în Cluj-Napoca, te ajutăm să alegi costumul de ceremonie potrivit și să descoperi serviciile Made to Measure, prin care realizăm costume și cămăși personalizate, adaptate măsurilor și stilului tău.',
+    ].join('\n\n'),
     published: '2026-10-06',
-    updated: '2026-10-06',
+    updated: '2026-12-07',
     readingMinutes: 7,
     keywords: ['black tie', 'smoking', 'ținută de gală', 'papion', 'costum de ceremonie Cluj', 'croit pe măsură Cluj-Napoca'],
     sections: [
@@ -127,21 +131,25 @@ export const articles: Article[] = [
       },
       {
         id: 'greseli',
-        question: 'Care sunt cele mai frecvente greșeli la black tie?',
-        answer: 'Cravata în loc de papion și pantofii nepotriviți sunt primele două.',
+        question: 'Care sunt cele mai frecvente greșeli în ținuta Black Tie?',
+        answer: 'O ținută Black Tie presupune respectarea unor reguli vestimentare precise. Chiar și cele mai mici detalii pot influența aspectul final al unui smoking. Iată câteva dintre cele mai frecvente greșeli pe care este bine să le eviți:',
         blocks: [
           { type: 'list', items: [
-            'Cravată în loc de papion.',
-            'Curea la pantalonii de smoking (se poartă bretele).',
-            'Pantofi maro sau mați la un eveniment de seară.',
-            'Mâneca sacoului prea lungă: din manșeta cămășii trebuie să se vadă în jur de un centimetru.',
-            'Un ceas sport voluminos în locul unuia subțire, pe curea de piele.',
+            'Cravata în locul papionului – Smokingul clasic se poartă cu papion negru, nu cu cravată.',
+            'Pantofii nepotriviți – Pantofii maro, modelele sport, mocasinii sau pantofii cu perforații decorative nu sunt potriviți pentru o ținută Black Tie clasică. Se recomandă pantofi negri, din piele, cu finisaj lucios sau semi-lucios.',
+            'Sacoul nepotrivit ca mărime – Umerii prea largi, mânecile prea lungi sau un sacou care formează cute și trage la închidere afectează proporțiile întregii ținute.',
+            'Lungimea incorectă a pantalonilor – Pantalonii prea lungi sau prea scurți pot dezechilibra aspectul smokingului. Lungimea trebuie adaptată în funcție de încălțăminte și croială.',
+            'Vesta și brâul purtate împreună – Se alege una dintre cele două variante, niciodată ambele simultan. Recomandarea noastră este vesta de ceremonie, cu decolteu specific ținutelor Black Tie.',
+            'Cămașa nepotrivită – O cămașă business obișnuită, cu nasturi vizibili sau cu un guler nepotrivit, poate diminua eleganța smokingului. Recomandăm cămășile albe de ceremonie, cu nasturi ascunși și manșete duble pentru butoni.',
+            'Șosetele prea scurte – Șosetele trebuie să fie suficient de lungi pentru a acoperi gamba chiar și atunci când stai așezat.',
+            'Accesoriile nepotrivite – Butonii foarte mari, accesoriile excesiv de colorate sau un ceas sport pot distrage atenția de la eleganța smokingului. Într-o ținută Black Tie clasică, recomandarea noastră este să renunți la ceas, mai ales atunci când porți cămașă cu manșete duble pentru butoni. Simplitatea și echilibrul sunt esențiale.',
           ] },
+          { type: 'p', text: 'La CESARINI, credem că eleganța unui smoking stă în proporții, croială și atenția acordată fiecărui detaliu. În showroom-ul nostru din Cluj-Napoca te ajutăm să alegi costumul de ceremonie potrivit, cămașa, pantofii și accesoriile care completează armonios ținuta. Prin serviciile Made to Measure și ajustările vestimentare, ne asigurăm că fiecare piesă se potrivește stilului și măsurilor tale.' },
         ],
       },
     ],
     faqs: [
-      { q: 'Ce înseamnă black tie pe o invitație?', a: 'Black tie înseamnă smoking: sacou negru sau bleumarin foarte închis cu revere de satin, pantaloni asortați cu dungă de satin, cămașă albă de ceremonie, papion negru și pantofi negri lucioși.' },
+      { q: 'Ce înseamnă black tie pe o invitație?', a: 'Black tie înseamnă smoking: sacou negru sau bleumarin foarte închis cu revere de satin, pantaloni asortați, cămașă albă de ceremonie, papion negru și pantofi negri lucioși.' },
       { q: 'Pot purta cravată la un eveniment black tie?', a: 'Nu. Black tie înseamnă papion negru. Cravata ține de ținuta business sau de costumul de zi.' },
       {
         q: 'Unde găsesc ținută de gală în Cluj-Napoca?',
@@ -162,7 +170,7 @@ export const articles: Article[] = [
     dek: 'Ce înseamnă numerele „Super” de pe etichetă, când are sens mătasea și ce greutate de stofă alegi pentru o nuntă de vară sau de iarnă.',
     shortAnswer: `Pentru un costum de mire, lâna merino fină (în jur de Super 110s – 130s) este alegerea cea mai sigură: drapează frumos, respiră o zi întreagă și își revine după șifonare. Mătasea pură se folosește rar la un costum întreg; o găsești în amestec cu lâna, pentru luciu, sau la reverele smokingului, la papion și la batistă. La Cesarini (${addr}), costumul de ceremonie este din ${verified.ceremonySuitSpec.fabric}, în două sau trei piese, la ${formatRON(p.ceremonySuit)}.`,
     published: '2026-10-13',
-    updated: '2026-10-13',
+    updated: '2026-12-07',
     readingMinutes: 8,
     keywords: ['stofă costum de mire', 'lână merino', 'Super 130s', 'costum din mătase', 'lână și mătase', 'costum de mire Cluj-Napoca'],
     sections: [
@@ -261,7 +269,7 @@ export const articles: Article[] = [
       { q: 'Ce înseamnă Super 130s la un costum?', a: 'Super 130s arată finețea lânii: fibre de cel mult 17,25 microni. Stofa e fină, cu cădere moale, dar destul de rezistentă pentru o zi întreagă, motiv pentru care e o alegere bună pentru costumul de mire.' },
       { q: 'Este mătasea potrivită pentru un costum de mire?', a: 'Ca accent, da: în amestec cu lâna, la reverele smokingului, la papion sau la batistă. Un costum întreg din mătase pură se șifonează ușor și arată urmele de transpirație, așa că pentru o zi lungă lâna merino e mai sigură.' },
       { q: 'Ce stofă alegi pentru o nuntă vara?', a: 'O lână ușoară, în jur de 230 – 260 de grame pe metru, cu țesătură aerisită și căptușeală parțială, într-o culoare ca bleumarinul sau griul mediu.' },
-      { q: 'Din ce stofă e costumul de ceremonie Cesarini?', a: `Costumul de ceremonie Cesarini este din ${verified.ceremonySuitSpec.fabric} și vine în ${verified.ceremonySuitSpec.piecesRange}, în mărimile ${verified.ceremonySuitSpec.sizes}. Costă ${formatRON(p.ceremonySuit)}.` },
+      { q: 'Din ce stofă e costumul de ceremonie Cesarini?', a: `Costumele de ceremonie CESARINI sunt realizate din stofe cu un conținut de lână cuprins între 80% și 100%, în funcție de materialul și modelul ales. Sunt disponibile în variante de două sau trei piese: sacou și pantaloni, respectiv sacou, pantaloni și vestă. Colecția cuprinde mărimi de la 46 la 58.\nPreț: ${formatRON(p.ceremonySuit)}.` },
       { q: 'Unde pot proba un costum de mire în Cluj-Napoca?', a: `La showroom-ul Cesarini, ${verified.street}, ${verified.postalCode} ${verified.city}. Program: ${hours}. Programări la ${verified.phoneDisplay}.` },
     ],
     relatedProducts: ['costum-ceremonie-negru-c03', 'camasa-alba-nasturi-ascunsi', 'pantofi-oxford-negru-semilucios', 'curea-piele-neagra'],
@@ -274,9 +282,14 @@ export const articles: Article[] = [
     about: 'Etichetă vestimentară masculină la evenimente formale',
     occasion: 'Altă ocazie',
     dek: 'Gulerul, manșeta, nasturii și papionul: detaliile pe care nu le scrie nimeni pe invitație, dar pe care le observă toată lumea.',
-    shortAnswer: `La un eveniment formal, cămașa e albă, cu guler care stă drept sub reverele sacoului și o manșetă vizibilă cam un centimetru din mâneca sacoului. Smokingul se poartă cu papion negru, niciodată cu cravată, cu pantofi negri lucioși și fără curea. Sacoul se încheie când stai în picioare și se descheie când te așezi. La Cesarini (${addr}) găsești cămăși de ceremonie de la ${formatRON(p.ceremonyShirt)} și pantofi Oxford negri lucioși la ${formatRON(p.oxfordShoes)}.`,
+    shortAnswer: [
+      'La un eveniment cu dress code Black Tie, cămașa albă de ceremonie este alegerea clasică. Recomandăm modelele cu nasturi ascunși, manșete duble pentru butoni și un guler care se așază armonios sub reverele smokingului. Manșeta cămășii trebuie să fie vizibilă aproximativ 1–1,5 cm sub mâneca sacoului, pentru a păstra proporțiile elegante ale ținutei.',
+      'Smokingul se poartă cu papion negru, nu cu cravată, și se asortează cu pantofi negri eleganți, cu finisaj semi-lucios.',
+      'În ceea ce privește sacoul, acesta se încheie atunci când stai în picioare și se descheie atunci când te așezi, pentru a păstra linia elegantă a ținutei.',
+      `La CESARINI, în Cluj-Napoca, găsești cămăși de ceremonie începând de la ${formatRON(p.ceremonyShirt)} și pantofi eleganți Oxford din piele, începând de la ${formatRON(p.oxfordShoes)}. Te ajutăm să alegi piesele potrivite pentru o ținută de ceremonie echilibrată, până la ultimul detaliu.`,
+    ].join('\n\n'),
     published: '2026-10-13',
-    updated: '2026-10-13',
+    updated: '2026-12-07',
     readingMinutes: 7,
     keywords: ['etichetă vestimentară bărbați', 'cămașă de ceremonie', 'reguli smoking', 'manșetă cămașă', 'papion', 'cămașă ceremonie Cluj'],
     sections: [
@@ -363,6 +376,9 @@ export const articles: Article[] = [
     relatedProducts: ['camasa-alba-papion', 'camasa-alba-nasturi-ascunsi', 'camasa-neagra-butoni', 'pantofi-oxford-negru-semilucios'],
   },
 ];
+
+/** Rezumatul pe un singur rând (meta description, schema, llms.txt): paragrafele se unesc cu spațiu */
+export const plainShortAnswer = (a: Pick<Article, 'shortAnswer'>) => a.shortAnswer.replace(/\s*\n+\s*/g, ' ');
 
 export const getArticle = (slug: string) => articles.find((a) => a.slug === slug);
 

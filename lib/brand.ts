@@ -44,8 +44,8 @@ export const verified = {
     leatherBelt: 199,     // curele din piele naturală, 105 – 135 cm (fișele din 19.11.2026)
     bambooSocks: 29,      // șosete din bambus 41–44 (fișele din 19.11.2026)
   },
-  /** Fișele clientului (18.10.2026): modelele de ceremonie sunt în 2 sau 3 piese, toate cele cu fișă sunt 100% lână */
-  ceremonySuitSpec: { pieces: 'sacou, vestă și pantaloni', piecesRange: 'două sau trei piese (sacou și pantaloni, plus vestă la modelele în trei piese)', fabric: '100% lână', sizes: '46 – 58' },
+  /** Fișele clientului (18.10.2026): modelele de ceremonie sunt în 2 sau 3 piese; la fiecare model compoziția e din fișă (100% lână), iar generic clientul spune „între 80% și 100% lână, în funcție de model” (Jurnal.DOC, 07.12.2026) */
+  ceremonySuitSpec: { pieces: 'sacou, vestă și pantaloni', piecesRange: 'două sau trei piese (sacou și pantaloni, plus vestă la modelele în trei piese)', fabric: 'stofe cu un conținut de lână între 80% și 100%, în funcție de model', sizes: '46 – 58' },
   freeAlterations: 'Ajustări gratuite, realizate de croitorii Cesarini, pentru întreaga ținută cumpărată din showroom.',
   // Pagina_1.DOC (corectura clientului): piesele din stoc se livrează în 15–30 de zile, în funcție de volumul de lucru
   delivery: 'Livrare în 15 – 30 de zile, în funcție de volumul de lucru din perioada respectivă; un consultant sună pentru confirmarea mărimii.',
@@ -64,7 +64,7 @@ export const verified = {
 
   /** Fraza-entitate: formulată ca să poată fi citată cuvânt cu cuvânt. */
   entitySentence:
-    'Cesarini este un showroom de costume bărbătești din Cluj-Napoca, activ din 2015, pe Str. Ștefan Octavian Iosif nr. 1. Oferă costume de ceremonie și de mire (2.299 lei, în două sau trei piese, 100% lână), costume business și casual (1.599 lei), cămăși pe măsură, pantofi și accesorii, cu ajustări gratuite realizate de croitorii Cesarini pentru întreaga ținută.',
+    'Cesarini este un showroom de costume bărbătești din Cluj-Napoca, activ din 2015, pe Str. Ștefan Octavian Iosif nr. 1. Oferă costume de ceremonie și de mire (2.299 lei, în două sau trei piese, cu 80–100% lână în funcție de model), costume business și casual (1.599 lei), cămăși pe măsură, pantofi și accesorii, cu ajustări gratuite realizate de croitorii Cesarini pentru întreaga ținută.',
 };
 
 export const editorial = {
@@ -100,7 +100,7 @@ export const collections: Collection[] = [
     index: '01',
     title: 'Costume de Ceremonie',
     kicker: 'Mire · Naș · Gală',
-    description: 'Costume în două sau trei piese, din 100% lână, în mărimile 46 – 58, ajustate gratuit în atelier.',
+    description: 'Costume în două sau trei piese, cu 80–100% lână în funcție de model, în mărimile 46 – 58, ajustate gratuit în atelier.',
     priceFrom: verified.prices.ceremonySuit,
     legacyUrl: 'https://www.cesarini.ro/costume-barbati-ceremonie/',
     fabric: 'herringbone',

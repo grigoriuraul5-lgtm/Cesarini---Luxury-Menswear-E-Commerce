@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { formatRON } from '@/lib/brand';
-import { getProduct, sizeHeading, type CommerceProduct } from '@/lib/commerce/catalog';
+import { getProduct, sizeHeading, sizeOptionText, type CommerceProduct } from '@/lib/commerce/catalog';
 import { useCart } from './commerce/CartProvider';
 import { LuxImage } from './ui/LuxImage';
 import { Reveal, EXPO } from './ui/Reveal';
@@ -177,7 +177,7 @@ export function LookBuilder({ initialPreset = 'mire' }: { initialPreset?: 'mire'
                       <option value="">Alege mărimea</option>
                       {p.sizes.map((s) => (
                         <option key={s} value={s}>
-                          {s}
+                          {sizeOptionText(p, s)}
                         </option>
                       ))}
                     </select>

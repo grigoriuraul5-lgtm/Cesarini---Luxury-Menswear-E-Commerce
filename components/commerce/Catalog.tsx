@@ -133,13 +133,16 @@ export function Catalog({ category }: { category?: CategoryKey }) {
         {cat ? (
           <p className="lead mt-8 max-w-[38rem]">{cat.intro}</p>
         ) : (
-          /* Textul clientului (Collection.DOC, 19.11.2026) */
+          /* Textul clientului (Colectii.DOC, 07.12.2026) */
           <>
             <p className="mt-8 max-w-[38rem] font-display text-[clamp(1.35rem,1.1rem+0.8vw,1.75rem)] leading-snug text-ivory">
               Costume bărbătești, cămăși, pantofi și accesorii pentru bărbatul elegant.
             </p>
             <p className="lead mt-5 max-w-[40rem]">
-              Descoperă colecțiile CESARINI, de la ținute business și costume de ceremonie până la costume de mire. Alege din colecția noastră sau optează pentru servicii Made to Measure, cu costume și cămăși realizate pe măsurile tale.
+              Descoperă colecțiile CESARINI, unde eleganța masculină se îmbină cu atenția pentru detalii. De la costume dedicate mirilor și nașilor, la ținute elegante pentru evenimente speciale și ținute business sau casual, fiecare colecție este creată pentru bărbatul care apreciază stilul și rafinamentul.
+            </p>
+            <p className="lead mt-4 max-w-[40rem]">
+              Alege ținuta potrivită din colecțiile noastre sau descoperă serviciile Made to Measure, prin care realizăm costume și cămăși personalizate, adaptate perfect măsurilor și stilului tău.
             </p>
           </>
         )}

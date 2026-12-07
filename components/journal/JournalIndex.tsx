@@ -13,10 +13,10 @@ export function JournalIndex() {
           Ghiduri de stil · Întrebări cu răspuns
         </p>
         <h1 className="mt-8 font-display text-display-md font-normal text-ivory">
-          The Cesarini <em className="text-gold-400">Journal</em>
+          Cesarini <em className="text-gold-400">Journal</em>
         </h1>
         <p className="lead mt-8 max-w-[38rem]">
-          Regulile ținutei de ceremonie, explicate de croitori: ce porți, când și cum se potrivește.
+          Regulile ținutei de ceremonie, explicate de consultanții noștri vestimentari: ce porți, când și cum alegi ținuta potrivită.
         </p>
       </header>
 
