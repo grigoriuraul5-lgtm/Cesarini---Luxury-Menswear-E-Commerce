@@ -26,7 +26,7 @@ export function llmsTxt() {
     '',
     '## Pagini',
     '',
-    `- [Costume de mire în Cluj-Napoca](${SITE_URL}/costume-de-mire): toate costumele de mire Cesarini (2.299 lei, cu 80–100% lână în funcție de model, 2 sau 3 piese), ținuta completă și întrebările frecvente ale mirilor.`,
+    `- [Costume de mire în Cluj-Napoca](${SITE_URL}/costume-de-mire): toate costumele de mire Cesarini (2.299 lei, 2 sau 3 piese), ținuta completă și întrebările frecvente ale mirilor.`,
     `- [Atelier & showroom Cluj-Napoca](${SITE_URL}/atelier): adresa, programul, programările și serviciile Cesarini (costume Made to Measure și croitorie cu ajustări gratuite pentru ținuta cumpărată din showroom, cămăși personalizate, consultanță vestimentară personalizată).`,
     `- [Community](${SITE_URL}/comunitate): canalele oficiale Cesarini: Instagram ${verified.social.instagram}, TikTok ${verified.social.tiktok}, Facebook ${verified.social.facebook}.`,
     `- [Cesarini Journal](${SITE_URL}/journal): ghiduri de stil cu răspunsuri directe (black tie, stofa costumului de mire, eticheta cămășii și a smokingului).`,

@@ -99,7 +99,7 @@ export const articles: Article[] = [
         question: 'Pot purta un costum negru în loc de smoking?',
         answer: 'La „black tie optional”, da. La „black tie” strict, gazdele se așteaptă la smoking.',
         blocks: [
-          { type: 'p', text: `Un costum negru sau bleumarin închis, cu cămașă albă și papion negru, e alegerea corectă când invitația lasă loc. Costumul de ceremonie Cesarini vine în ${verified.ceremonySuitSpec.piecesRange}, e din ${verified.ceremonySuitSpec.fabric}, vine în mărimile ${verified.ceremonySuitSpec.sizes} și costă ${formatRON(p.ceremonySuit)}.` },
+          { type: 'p', text: `Un costum negru sau bleumarin închis, cu cămașă albă și papion negru, e alegerea corectă când invitația lasă loc. Costumul de ceremonie Cesarini vine în ${verified.ceremonySuitSpec.piecesRange}, vine în mărimile ${verified.ceremonySuitSpec.sizes} și costă ${formatRON(p.ceremonySuit)}.` },
           { type: 'note', text: 'Cu un costum în loc de smoking, păstrează restul regulilor: papion, nu cravată; pantofi negri lucioși; fără curea vizibilă sub vestă.' },
         ],
       },
@@ -156,7 +156,7 @@ export const articles: Article[] = [
         a: `La Cesarini, ${verified.street}, ${verified.postalCode} ${verified.city}: cămăși de ceremonie de la ${formatRON(p.ceremonyShirt)}, pantofi Oxford negri lucioși la ${formatRON(p.oxfordShoes)}, costume de ceremonie la ${formatRON(p.ceremonySuit)}, papioane și butoni. Program: ${hours}. Programări la ${verified.phoneDisplay}.`,
       },
       { q: 'Pot comanda online un costum croit pe măsură de la Cesarini?', a: 'Da. Pe pagina costumului sau a cămășii alegi „Croit pe măsură”, introduci măsurile cu ajutorul ghidului ilustrat, iar un consultant Cesarini te sună să le verifice înainte de croire.' },
-      { q: 'Cât costă un costum de ceremonie Cesarini?', a: `Costumul de ceremonie Cesarini costă ${formatRON(p.ceremonySuit)}. Vine în ${verified.ceremonySuitSpec.piecesRange}, este din ${verified.ceremonySuitSpec.fabric} și vine în mărimile ${verified.ceremonySuitSpec.sizes}.` },
+      { q: 'Cât costă un costum de ceremonie Cesarini?', a: `Costumul de ceremonie Cesarini costă ${formatRON(p.ceremonySuit)}. Vine în ${verified.ceremonySuitSpec.piecesRange} și vine în mărimile ${verified.ceremonySuitSpec.sizes}.` },
     ],
     relatedProducts: ['camasa-alba-papion', 'pantofi-oxford-negru-semilucios', 'costum-ceremonie-negru-c03', 'camasa-alba-nasturi-ascunsi'],
   },
@@ -168,7 +168,7 @@ export const articles: Article[] = [
     about: 'Stofe pentru costumul de mire',
     occasion: 'Nuntă – Mire',
     dek: 'Ce înseamnă numerele „Super” de pe etichetă, când are sens mătasea și ce greutate de stofă alegi pentru o nuntă de vară sau de iarnă.',
-    shortAnswer: `Pentru un costum de mire, lâna merino fină (în jur de Super 110s – 130s) este alegerea cea mai sigură: drapează frumos, respiră o zi întreagă și își revine după șifonare. Mătasea pură se folosește rar la un costum întreg; o găsești în amestec cu lâna, pentru luciu, sau la reverele smokingului, la papion și la batistă. La Cesarini (${addr}), costumul de ceremonie este din ${verified.ceremonySuitSpec.fabric}, în două sau trei piese, la ${formatRON(p.ceremonySuit)}.`,
+    shortAnswer: `Pentru un costum de mire, lâna merino fină (în jur de Super 110s – 130s) este alegerea cea mai sigură: drapează frumos, respiră o zi întreagă și își revine după șifonare. Mătasea pură se folosește rar la un costum întreg; o găsești în amestec cu lâna, pentru luciu, sau la reverele smokingului, la papion și la batistă. La Cesarini (${addr}), costumul de ceremonie vine în două sau trei piese, la ${formatRON(p.ceremonySuit)}.`,
     published: '2026-10-13',
     updated: '2026-12-07',
     readingMinutes: 8,
@@ -251,7 +251,7 @@ export const articles: Article[] = [
       {
         id: 'la-cesarini',
         question: 'Cum îți alegi costumul de mire la Cesarini, în Cluj-Napoca?',
-        answer: `Costumul de ceremonie Cesarini este din ${verified.ceremonySuitSpec.fabric}, în două sau trei piese, și costă ${formatRON(p.ceremonySuit)}; restul detaliilor despre stofă le discuți cu un consultant în showroom.`,
+        answer: `Costumul de ceremonie Cesarini vine în două sau trei piese și costă ${formatRON(p.ceremonySuit)}; restul detaliilor despre stofă le discuți cu un consultant în showroom.`,
         blocks: [
           {
             type: 'list',

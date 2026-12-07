@@ -114,7 +114,6 @@ export function productGraph() {
     brand: { '@id': id('brand') },
     url: SITE_URL + c.href,
     ...(c.slug === 'costume-ceremonie' && {
-      material: verified.ceremonySuitSpec.fabric,
       size: verified.ceremonySuitSpec.sizes,
     }),
     offers: {

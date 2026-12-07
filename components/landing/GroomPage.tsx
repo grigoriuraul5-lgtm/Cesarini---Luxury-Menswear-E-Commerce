@@ -19,7 +19,7 @@ const hours = verified.hours.map((h) => `${h.label} ${h.opens}–${h.closes}`).j
 export const groomFaqs = [
   {
     q: 'Cât costă un costum de mire la Cesarini?',
-    a: `Un costum de mire Cesarini costă ${formatRON(p.ceremonySuit)}, în ${spec.piecesRange}, din ${spec.fabric}, în mărimile ${spec.sizes}. Ținuta completă, cu cămașă (de la ${formatRON(p.ceremonyShirt)}), pantofi Oxford (${formatRON(p.oxfordShoes)}) și curea (${formatRON(p.leatherBelt)}), pornește de la ${formatRON(p.ceremonySuit + p.ceremonyShirt + p.oxfordShoes + p.leatherBelt)}.`,
+    a: `Un costum de mire Cesarini costă ${formatRON(p.ceremonySuit)}, în ${spec.piecesRange}, în mărimile ${spec.sizes}. Ținuta completă, cu cămașă (de la ${formatRON(p.ceremonyShirt)}), pantofi Oxford (${formatRON(p.oxfordShoes)}) și curea (${formatRON(p.leatherBelt)}), pornește de la ${formatRON(p.ceremonySuit + p.ceremonyShirt + p.oxfordShoes + p.leatherBelt)}.`,
   },
   {
     q: 'Cu cât timp înainte de nuntă ar trebui să comand costumul?',
@@ -69,7 +69,7 @@ export function GroomPage() {
           {/* Răspunsul scurt, primul (citat de Google și de AI) */}
           <div className="lg:col-span-5">
             <p className="lead">
-              Costumele de mire Cesarini costă {formatRON(p.ceremonySuit)}, în două sau trei piese, din {spec.fabric}. Le probezi în showroom-ul din centrul Clujului, cu ajustări gratuite, sau le comanzi online, în mărime standard ori croite pe măsura ta.
+              Costumele de mire Cesarini costă {formatRON(p.ceremonySuit)}, în două sau trei piese. Le probezi în showroom-ul din centrul Clujului, cu ajustări gratuite, sau le comanzi online, în mărime standard ori croite pe măsura ta.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
               <BookingButton variant="solid" occasion="Nuntă – Mire" />

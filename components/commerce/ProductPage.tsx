@@ -202,11 +202,7 @@ export function ProductPage({ slug }: { slug: string }) {
                         );
                       })}
                     </div>
-                    {size && sizeNote(p, size)?.onOrder && (
-                      <p className="mt-3 text-sm leading-relaxed text-gold-200">
-                        Mărimea {size} se face pe comandă. Un consultant te sună să îți confirme termenul de livrare.
-                      </p>
-                    )}
+
                     <p className="mt-4 text-sm leading-relaxed text-stone-400">
                       Nu ești sigur de mărime? După comandă, un consultant te sună să o confirmăm împreună.
                     </p>
