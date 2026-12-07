@@ -7,8 +7,7 @@ import { LOCALES, useLocale } from './LocaleProvider';
 
 /**
  * Selector de limbă accesibil (listbox): tastatură, Escape, click în afară.
- * Schimbă etichetele de navigare (LocaleProvider). La i18n complet (rute /[locale]),
- * alegerea face router.push către ruta localizată și se adaugă <link rel="alternate" hreflang>.
+ * Schimbă limba site-ului: etichetele de navigare (LocaleProvider) și, prin TranslationLayer, restul textelor.
  */
 export function LanguageSwitcher() {
   const [open, setOpen] = useState(false);
@@ -28,6 +27,11 @@ export function LanguageSwitcher() {
   }, [open]);
 
   const active = LOCALES.find((l) => l.code === current)!;
+  const LABELS = {
+    ro: { lang: 'Limbă', pick: 'Alege limba' },
+    en: { lang: 'Language', pick: 'Choose language' },
+    it: { lang: 'Lingua', pick: 'Scegli la lingua' },
+  }[current];
 
   return (
     <div ref={ref} className="relative">
@@ -35,7 +39,7 @@ export function LanguageSwitcher() {
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={`Limbă: ${active.label}`}
+        aria-label={`${LABELS.lang}: ${active.label}`}
         onClick={() => setOpen((v) => !v)}
         className="flex min-h-11 cursor-pointer items-center gap-2 px-3 text-[0.68rem] font-semibold uppercase tracking-wide2 text-silk transition-colors duration-300 hover:text-gold-300"
       >
@@ -49,7 +53,7 @@ export function LanguageSwitcher() {
         {open && (
           <motion.ul
             role="listbox"
-            aria-label="Alege limba"
+            aria-label={LABELS.pick}
             initial={{ opacity: 0, y: -8, filter: 'blur(4px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             exit={{ opacity: 0, y: -6, filter: 'blur(4px)' }}

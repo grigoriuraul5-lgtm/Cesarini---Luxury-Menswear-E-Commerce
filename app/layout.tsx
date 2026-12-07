@@ -37,6 +37,9 @@ export const metadata: Metadata = {
 
 const INTRO_SCRIPT = "try{if(sessionStorage.getItem('cesarini-intro'))document.documentElement.classList.add('intro-seen')}catch(e){}";
 
+/* Dacă vizitatorul a ales EN sau IT, ascundem pagina până când traducerea e aplicată (fără clipire în română). Plasă de siguranță: după 3 s pagina se afișează oricum. */
+const LANG_SCRIPT = "try{var l=localStorage.getItem('cesarini-lang');if(l==='en'||l==='it'){var d=document.documentElement;d.setAttribute('data-i18n-pending','1');d.lang=l;setTimeout(function(){d.removeAttribute('data-i18n-pending')},3000)}}catch(e){}";
+
 export const viewport: Viewport = { themeColor: '#0A0A0A', colorScheme: 'dark' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -45,6 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Intro-ul cu logoul rulează o singură dată pe sesiune: marcăm vizitele următoare înainte de primul pixel */}
         <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: LANG_SCRIPT }} />
       </head>
       <body className="grain">
         <BrandBackdrop />

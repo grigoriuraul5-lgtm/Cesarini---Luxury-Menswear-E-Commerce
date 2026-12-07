@@ -128,3 +128,6 @@
 .intro-curtain { clip-path: inset(0 0 0 0); }
 html.intro-seen .intro-curtain { display: none; }
 @media (prefers-reduced-motion: reduce) { .intro-curtain { display: none; } }
+
+/* Traducerea EN/IT: pagina rămâne ascunsă până se aplică traducerea (vezi TranslationLayer) */
+html[data-i18n-pending] body { visibility: hidden; }

@@ -6,7 +6,8 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
  * Limba etichetelor de navigare (meniu, butonul de programare, legăturile din footer).
  * Cererea clientului (19.11.2026): cu româna selectată, meniul e COLECȚII · DESPRE NOI · JURNAL · ATELIER,
  * iar butonul „Book Private Fitting” devine „Programează o întâlnire”.
- * Conținutul paginilor rămâne în română; o traducere completă (rute /en, /it + hreflang) e un pas separat.
+ * Restul site-ului se traduce în engleză sau italiană prin TranslationLayer (dicționarele din lib/i18n);
+ * româna rămâne limba implicită a conținutului din HTML.
  */
 export const LOCALES = [
   { code: 'ro', label: 'Română', short: 'RO' },
@@ -55,11 +56,12 @@ const DICT: Record<Locale, Dictionary> = {
 
 const STORAGE_KEY = 'cesarini-lang';
 
-type Ctx = { locale: Locale; setLocale: (l: Locale) => void; t: Dictionary };
-const LocaleContext = createContext<Ctx>({ locale: 'ro', setLocale: () => {}, t: DICT.ro });
+type Ctx = { locale: Locale; setLocale: (l: Locale) => void; t: Dictionary; /** true după ce limba salvată a fost citită din browser */ ready: boolean };
+const LocaleContext = createContext<Ctx>({ locale: 'ro', setLocale: () => {}, t: DICT.ro, ready: true });
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>('ro');
+  const [ready, setReady] = useState(false);
 
   // limba aleasă se păstrează între pagini (doar în browserul vizitatorului)
   useEffect(() => {
@@ -69,6 +71,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     } catch {
       /* stocarea poate fi blocată: rămâne româna */
     }
+    setReady(true);
   }, []);
 
   const setLocale = useCallback((l: Locale) => {
@@ -80,7 +83,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  return <LocaleContext.Provider value={{ locale, setLocale, t: DICT[locale] }}>{children}</LocaleContext.Provider>;
+  return <LocaleContext.Provider value={{ locale, setLocale, t: DICT[locale], ready }}>{children}</LocaleContext.Provider>;
 }
 
 export const useLocale = () => useContext(LocaleContext);
