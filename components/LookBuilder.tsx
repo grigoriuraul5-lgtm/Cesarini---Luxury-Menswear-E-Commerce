@@ -86,7 +86,7 @@ export function LookBuilder({ initialPreset = 'mire' }: { initialPreset?: 'mire'
             </h2>
           </div>
           <div className="lg:col-span-5">
-            <p className="text-[0.95rem] leading-relaxed text-stone-400 lg:text-right">Pornește de la o ținută gata compusă sau schimbă orice piesă. Totalul se actualizează pe loc.</p>
+            <p className="text-base leading-relaxed text-silk/90 [text-shadow:0_0_14px_rgba(10,10,10,.95),0_1px_3px_rgba(10,10,10,.9)] lg:text-right">Pornește de la o ținută gata compusă sau schimbă orice piesă. Totalul se actualizează pe loc.</p>
             <div role="group" aria-label="Ținute gata compuse" className="mt-5 flex gap-2 lg:justify-end">
               {PRESETS.map((pr) => {
                 const on = preset === pr.key;
@@ -133,7 +133,7 @@ export function LookBuilder({ initialPreset = 'mire' }: { initialPreset?: 'mire'
                       exit={reduce ? undefined : { opacity: 0 }}
                       transition={{ duration: 0.6, ease: EXPO }}
                     >
-                      <LuxImage media={p.gallery[0]} grade="soft" sizes="(min-width: 1024px) 22vw, 48vw" className="aspect-[3/4]" />
+                      <LuxImage media={p.gallery[0]} grade="none" sizes="(min-width: 1024px) 22vw, 48vw" className="aspect-[3/4]" />
                     </motion.div>
                   </AnimatePresence>
                 </Link>

@@ -84,7 +84,7 @@ export function CommunityPage() {
             </h2>
           </div>
           <p className="max-w-[30rem] text-[0.95rem] leading-relaxed text-stone-400">
-            Inspirație pentru bărbatul elegant. Descoperă costumele noastre, ținutele de ceremonie, colecțiile business și casual, precum și detaliile care dau personalitate fiecărei apariții.
+            Inspirație pentru bărbatul elegant. Fiecare imagine te duce la postarea ei de pe Instagram. Descoperă costumele noastre, ținutele de ceremonie, colecțiile business și casual, precum și detaliile care dau personalitate fiecărei apariții.
           </p>
         </Reveal>
 
@@ -100,17 +100,16 @@ export function CommunityPage() {
                   className="group relative block h-full overflow-hidden border border-gold-400/20 transition-[box-shadow,border-color] duration-700 ease-expo hover:border-gold-400/50 hover:shadow-gold-soft"
                 >
                   <LuxImage media={f.media} grade="deep" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="h-full w-full" />
+                  <span aria-hidden className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center border border-gold-400/30 bg-obsidian/70 text-gold-200 backdrop-blur-md sm:right-4 sm:top-4">
+                    <svg viewBox="0 0 24 24" className="h-[1.1rem] w-[1.1rem]" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" /></svg>
+                  </span>
                   {/* plăcuța de sticlă: tema + titlul; la hover urcă și arată destinația */}
                   <span className="absolute inset-x-3 bottom-3 block border border-gold-400/20 bg-obsidian/55 px-4 py-3.5 backdrop-blur-md transition-transform duration-700 ease-expo sm:inset-x-4 sm:bottom-4 sm:px-5 sm:py-4">
                     <span className="block text-[0.62rem] font-semibold uppercase tracking-wide2 text-gold-400">{f.kicker}</span>
                     <span className="mt-1.5 block font-display text-xl leading-snug text-ivory">{f.title}</span>
-                    <span className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-700 ease-expo group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr]">
-                      <span className="overflow-hidden">
-                        <span className="flex items-center gap-2 pt-2.5 text-[0.65rem] font-semibold uppercase tracking-wide2 text-gold-200">
-                          Vezi pe Instagram
-                          <svg aria-hidden viewBox="0 0 24 8" className="h-2 w-5"><path d="M0 4h22M18 1l4 3-4 3" fill="none" stroke="currentColor" strokeWidth="1" /></svg>
-                        </span>
-                      </span>
+                    <span className="mt-3 flex items-center gap-2 border-t border-gold-400/20 pt-2.5 text-[0.65rem] font-semibold uppercase tracking-wide2 text-gold-200">
+                      Vezi postarea pe Instagram
+                      <svg aria-hidden viewBox="0 0 24 24" className="h-3 w-3 transition-transform duration-500 ease-expo group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
                     </span>
                   </span>
                 </a>
