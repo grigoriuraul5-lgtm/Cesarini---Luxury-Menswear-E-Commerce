@@ -89,7 +89,7 @@ export function Atelier() {
       <div className="container-site mt-section">
         <Reveal>
           <div className="group relative overflow-hidden border border-gold-400/20">
-            <LuxImage media={media.atelier.suitOnMannequin} grade="none" sizes="100vw" className="aspect-[2/3] sm:aspect-[16/9] lg:aspect-[21/9]" />
+            <LuxImage media={media.lookbook.businessBej} grade="none" sizes="100vw" className="aspect-[2/3] sm:aspect-[16/9] lg:aspect-[21/9]" />
             <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,10,.3)_0%,rgba(10,10,10,.82)_38%,rgba(10,10,10,.95)_100%)] lg:bg-[linear-gradient(90deg,rgba(10,10,10,.94)_0%,rgba(10,10,10,.75)_45%,rgba(10,10,10,.25)_100%)]" />
             <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-12 lg:justify-center lg:p-16">
               <p className="eyebrow">Showroom<span className="hidden sm:inline"> Experience</span> · Cluj-Napoca</p>

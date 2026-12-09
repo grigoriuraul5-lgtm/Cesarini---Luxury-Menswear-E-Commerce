@@ -23,7 +23,5 @@ module.exports = {
     qualities: [75, 85, 92],
     // păstrează variantele optimizate o lună în cache-ul Vercel
     minimumCacheTTL: 2678400,
-    // Placeholder-e Unsplash până la ședința foto Cesarini (servite prin loader-ul din lib/media.ts)
-    remotePatterns: [{ protocol: 'https', hostname: 'images.unsplash.com' }],
   },
 };
